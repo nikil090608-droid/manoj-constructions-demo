@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manoj Constructions (Demo)</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121214;--bg2:#1b1c1f;--ink:#ecebe6;--mute:#9a9a96;--gold:#c9a24b;--gold2:#f1d58a;--line:rgba(201,162,75,.25);--glass:rgba(255,255,255,.05);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.7 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.disp{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;line-height:1;letter-spacing:.02em}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;padding-top:calc(14px + env(safe-area-inset-top,0px));background:rgba(18,18,20,.55);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav b{font:700 22px 'Barlow Condensed',sans-serif;letter-spacing:.12em;color:var(--gold2)}
+nav div a{margin-left:26px;font-size:14px;color:var(--mute)}nav div a:hover{color:var(--gold2)}
+@media(max-width:700px){nav div a:not(:last-child){display:none}}
+.btn{display:inline-block;padding:15px 30px;font:600 13px Manrope;letter-spacing:.14em;border:1px solid var(--gold);color:var(--gold2);cursor:pointer;transition:.3s;background:none}
+.btn.fill{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1405;border-color:transparent}
+.btn:hover{box-shadow:0 0 30px rgba(201,162,75,.45);transform:translateY(-2px)}
+/* hero */
+#hero{position:relative;height:100vh;min-height:620px;overflow:hidden}
+#c{position:absolute;inset:0;width:100%;height:100%}
+.hero-t{position:absolute;left:5vw;bottom:14vh;max-width:640px;z-index:2;pointer-events:none}
+.hero-t>*{pointer-events:auto}
+.hero-t h1{font-size:clamp(54px,9vw,128px);background:linear-gradient(180deg,#fff,var(--gold2) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-t h2{font-size:clamp(20px,2.6vw,32px);color:var(--gold2);margin:16px 0 12px;letter-spacing:.14em}
+.hero-t p{color:#cfcdc6;max-width:480px;margin-bottom:28px}
+.hero-t .btn{margin:0 12px 12px 0}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,12,.78),transparent 65%),linear-gradient(0deg,var(--bg),transparent 30%);z-index:1;pointer-events:none}
+.scroll{position:absolute;right:5vw;bottom:6vh;z-index:2;width:22px;height:38px;border:1.5px solid var(--gold);border-radius:12px}
+.scroll::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;background:var(--gold2);border-radius:2px;animation:sc 1.6s infinite}
+@keyframes sc{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+section{padding:12vh 5vw;position:relative}
+.sec-h{font-size:clamp(36px,5.5vw,76px);max-width:900px;margin-bottom:48px}
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;background:var(--bg2)}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+#m{width:100%;aspect-ratio:1;max-height:600px;border:1px solid var(--line);background:radial-gradient(circle at 50% 40%,#2a2a2e,#121214 70%)}
+.about p{color:#c4c2bb;margin-bottom:18px;max-width:60ch}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0}
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);padding:22px}
+.glass h3{font-size:24px;color:var(--gold2);margin-bottom:8px}.glass p{font-size:14px;margin:0}
+.team{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.team span{font-size:13px;color:var(--mute);border-left:2px solid var(--gold);padding-left:10px}
+.team b{display:block;color:var(--ink);font-weight:600}
+/* services */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;perspective:1200px}
+.card{position:relative;height:340px;overflow:hidden;border:1px solid var(--line);transform-style:preserve-3d;transition:transform .15s ease-out;background:#18181a;will-change:transform}
+.art{position:absolute;inset:0;transition:transform .7s cubic-bezier(.2,.7,.2,1);background:
+repeating-linear-gradient(90deg,rgba(255,225,150,.16) 0 6px,transparent 6px 22px),
+repeating-linear-gradient(0deg,transparent 0 16px,rgba(0,0,0,.55) 16px 22px),linear-gradient(0deg,hsl(var(--h),12%,16%),hsl(var(--h),20%,34%));
+-webkit-mask:linear-gradient(0deg,#000 0 60%,transparent 100%) ,none;mask:none}
+.card::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(10,10,12,.96) 8%,rgba(10,10,12,.15) 70%)}
+.card::after{content:"";position:absolute;inset:0;z-index:2;opacity:0;transition:.4s;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(241,213,138,.35),transparent 45%);pointer-events:none}
+.card:hover::after{opacity:1}.card:hover .art{transform:scale(1.18)}
+.card .tx{position:absolute;left:0;right:0;bottom:0;padding:22px;z-index:3;transform:translateZ(40px)}
+.card h3{font-size:26px;color:var(--gold2)}
+.card p{font-size:13.5px;color:#c9c7c0;max-height:0;opacity:0;overflow:hidden;transition:.5s}
+.card:hover p,.card:focus-visible p{max-height:90px;opacity:1;margin-top:8px}
+@media(hover:none){.card p{max-height:90px;opacity:1;margin-top:8px}}
+/* projects */
+.proj{background:var(--bg2);padding-left:0;padding-right:0}
+.proj .sec-h{padding:0 5vw}
+.rail{display:flex;gap:26px;overflow-x:auto;padding:20px 5vw 40px;scroll-snap-type:x proximity;perspective:1400px;cursor:grab}
+.rail::-webkit-scrollbar{height:6px}.rail::-webkit-scrollbar-thumb{background:var(--gold)}
+.p{flex:0 0 min(78vw,400px);height:460px;scroll-snap-align:center;position:relative;overflow:hidden;border:1px solid var(--line);transform:rotateY(var(--r,0deg)) scale(var(--s,1));transition:transform .2s;background:#18181a}
+.p .art{background:
+linear-gradient(0deg,transparent 0 55%,hsl(var(--h),40%,55%) 100%),
+repeating-linear-gradient(90deg,rgba(255,230,160,.2) 0 5px,transparent 5px 18px),
+repeating-linear-gradient(0deg,transparent 0 14px,rgba(0,0,0,.5) 14px 20px),linear-gradient(0deg,#0d0d0f,hsl(var(--h),15%,24%));background-size:100% 100%,100% 62%,100% 62%,100% 100%;background-position:0 0,50% 100%,50% 100%,0 0;background-repeat:no-repeat}
+.p:hover .art{transform:scale(1.08)}
+.p::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(10,10,12,.95),transparent 60%)}
+.p .tx{position:absolute;bottom:0;padding:24px;z-index:2}
+.p h3{font-size:32px;color:var(--gold2)}.p small{color:var(--mute);font-size:13px}
+/* testimonials + contact */
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.tg q{display:block;margin-bottom:14px;color:#d4d2cb;font-style:italic}
+.tg b{color:var(--gold2);font-weight:600;font-size:14px}
+.contact{text-align:center;background:linear-gradient(180deg,var(--bg),#1d1a12)}
+.contact .sec-h{margin-inline:auto}
+form{max-width:520px;margin:0 auto;display:grid;gap:14px}
+input,textarea{width:100%;padding:15px;background:var(--glass);border:1px solid var(--line);color:var(--ink);font:inherit}
+footer{padding:30px 5vw;color:var(--mute);font-size:13px;text-align:center;border-top:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(40px) rotateX(8deg);transition:1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><b>MANOJ CONSTRUCTIONS</b><div><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
+
+<header id="hero">
+<canvas id="c" aria-label="3D skyscraper under construction"></canvas><div class="shade"></div>
+<div class="hero-t">
+<h1>MANOJ CONSTRUCTIONS</h1>
+<h2>BUILDING THE FUTURE. ENGINEERING EXCELLENCE.</h2>
+<p>From strong foundations to extraordinary architecture, we turn your vision into reality.</p>
+<a class="btn fill" href="#projects">EXPLORE PROJECTS</a><a class="btn" href="#contact">START YOUR PROJECT</a>
+</div><div class="scroll" aria-hidden="true"></div>
+</header>
+
+<section class="about" id="about">
+<canvas id="m" class="rv" aria-label="Rotating architectural model"></canvas>
+<div class="rv">
+<h2 class="sec-h" style="margin-bottom:24px">WE BUILD MORE THAN STRUCTURES. WE BUILD TRUST.</h2>
+<p>Manoj Constructions is a fictional full-service builder with twenty-five years of sample experience, delivering homes, towers and campuses on schedule and on budget.</p>
+<div class="mv"><div class="glass"><h3>Mission</h3><p>Deliver safe, durable and beautiful buildings through honest planning and precise execution.</p></div>
+<div class="glass"><h3>Vision</h3><p>To be the most trusted name in landmark construction across the region.</p></div></div>
+<p>Our expertise spans reinforced concrete, steel framing, façade engineering and fit-out, all managed by one accountable team.</p>
+<div class="team"><span><b>Manoj Rao</b>Founder, Civil Engineer</span><span><b>Anita Verma</b>Chief Architect</span><span><b>Ravi Kumar</b>Head of Projects</span></div>
+</div>
+</section>
+
+<section id="services">
+<h2 class="sec-h rv">Eight disciplines. One accountable team.</h2>
+<div class="grid" id="sg"></div>
+</section>
+
+<section class="proj" id="projects">
+<h2 class="sec-h rv">Selected projects</h2>
+<div class="rail" id="rail"></div>
+</section>
+
+<section>
+<h2 class="sec-h rv">What clients say</h2>
+<div class="tg">
+<div class="glass rv"><q>They finished our villa two weeks early and the detailing is flawless.</q><b>Sample Client, Villa Owner</b></div>
+<div class="glass rv"><q>Clear weekly reports and no surprises on cost. A rare combination.</q><b>Demo Developer, Apartment Project</b></div>
+<div class="glass rv"><q>Our tower's structure was handled with real rigour and care.</q><b>Fictional Corp, Commercial Client</b></div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<h2 class="sec-h rv">Tell us what you want to build</h2>
+<form onsubmit="event.preventDefault();this.querySelector('button').textContent='Request sent (demo)'">
+<input placeholder="Your name" aria-label="Name"><input type="email" placeholder="Email" aria-label="Email"><textarea rows="4" placeholder="Project details" aria-label="Project details"></textarea>
+<button class="btn fill">SEND REQUEST</button></form>
+<p style="margin-top:26px;color:var(--mute)">Demo contact: +00 000 000 0000 · hello@example.com</p>
+</section>
+<footer>© Manoj Constructions. Demo website with fictional content.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const S=[["Residential Construction","Homes built to last, from foundation to finishing.",30],["Commercial Construction","Offices, retail and mixed-use complexes delivered on schedule.",215],["Interior Design","Spaces shaped with warm materials and precise detail.",35],["Building Renovation","Structural upgrades that give old buildings new life.",20],["Architectural Planning","Concept to permit drawings with 3D visualisation.",205],["Structural Engineering","Safe, efficient frames in concrete and steel.",210],["Project Management","One team managing cost, time and quality.",40],["Building Maintenance","Planned care that protects your investment.",25]];
+const P=[["Luxury Villa","Residential, 6,500 sq ft",38],["Modern Apartment","Residential, 24 floors",210],["Commercial Complex","Commercial, 480,000 sq ft",28],["Skyline Tower","Mixed-use, 52 floors",215],["Lakeview Residences","Residential, 12 villas",30],["Heritage Hotel Revival","Renovation, 90 rooms",22],["Tech Park Campus","Commercial, 3 blocks",205],["Atrium Mall","Retail, 6 levels",40]];
+const sg=document.getElementById('sg'),rail=document.getElementById('rail');
+S.forEach(s=>{const d=document.createElement('div');d.className='card rv';d.tabIndex=0;d.innerHTML=`<div class="art" style="--h:${s[2]}"></div><div class="tx"><h3>${s[0]}</h3><p>${s[1]}</p></div>`;
+d.onmousemove=e=>{const r=d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;d.style.transform=`rotateY(${(x-.5)*18}deg) rotateX(${(.5-y)*18}deg) scale(1.03)`;d.style.setProperty('--mx',x*100+'%');d.style.setProperty('--my',y*100+'%')};
+d.onmouseleave=()=>d.style.transform='';sg.appendChild(d)});
+P.forEach(s=>{const d=document.createElement('div');d.className='p';d.innerHTML=`<div class="art" style="--h:${s[2]};position:absolute;inset:0;transition:transform .7s"></div><div class="tx"><h3>${s[0]}</h3><small>${s[1]}</small></div>`;rail.appendChild(d)});
+// 3D depth on rail
+const ps=[...rail.children];
+function railFx(){const c=rail.getBoundingClientRect(),mid=c.left+c.width/2;ps.forEach(p=>{const r=p.getBoundingClientRect(),o=(r.left+r.width/2-mid)/c.width;p.style.setProperty('--r',(-o*28)+'deg');p.style.setProperty('--s',1-Math.min(Math.abs(o),1)*.1)})}
+rail.addEventListener('scroll',railFx,{passive:true});railFx();
+// drag scroll
+let dn=false,sx=0,sl=0;rail.onmousedown=e=>{dn=true;sx=e.pageX;sl=rail.scrollLeft;rail.style.scrollSnapType='none'};
+addEventListener('mouseup',()=>{dn=false;rail.style.scrollSnapType=''});rail.onmousemove=e=>{if(dn)rail.scrollLeft=sl-(e.pageX-sx)};
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+// ===== Hero scene =====
+const cv=document.getElementById('c'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;
+const sc=new THREE.Scene();sc.background=new THREE.Color(0x15161a);sc.fog=new THREE.Fog(0x15161a,40,130);
+const cam=new THREE.PerspectiveCamera(50,1,.1,300);
+sc.add(new THREE.HemisphereLight(0x8a93a8,0x1a1408,.7));
+const sun=new THREE.DirectionalLight(0xffd9a0,1.5);sun.position.set(-25,40,20);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-40,right:40,top:50,bottom:-20});sc.add(sun);
+const gl=new THREE.PointLight(0xc9a24b,1.6,60);gl.position.set(8,6,10);sc.add(gl);
+function winTex(){const c=document.createElement('canvas');c.width=128;c.height=256;const x=c.getContext('2d');x.fillStyle='#1c2330';x.fillRect(0,0,128,256);
+for(let i=0;i<8;i++)for(let j=0;j<32;j++){x.fillStyle=Math.random()<.35?'#f3d68a':'#2f3b52';x.fillRect(i*16+3,j*8+2,10,4)}
+const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
+function tower(parent){const g=new THREE.Group(),t=winTex();let y=0;
+[[10,22,10],[8.4,18,8.4],[6.8,16,6.8],[5.2,12,5.2],[3.6,8,3.6]].forEach(([w,h,d],i)=>{
+const tx=t.clone();tx.needsUpdate=true;tx.repeat.set(w/5,h/10);
+const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({map:tx,emissiveMap:tx,emissive:0x777777,metalness:.7,roughness:.25}));
+m.position.y=y+h/2;m.castShadow=m.receiveShadow=true;g.add(m);
+const b=new THREE.Mesh(new THREE.BoxGeometry(w+.3,.4,d+.3),new THREE.MeshStandardMaterial({color:0xc9a24b,metalness:.9,roughness:.3}));b.position.y=y+h;g.add(b);y+=h});
+const sp=new THREE.Mesh(new THREE.CylinderGeometry(.05,.2,10,8),new THREE.MeshStandardMaterial({color:0xc9a24b,metalness:1,roughness:.2}));sp.position.y=y+5;g.add(sp);
+g.userData.top=y;parent.add(g);return g}
+const hero=tower(sc);
+const gnd=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshStandardMaterial({color:0x202024,roughness:.9}));gnd.rotation.x=-Math.PI/2;gnd.receiveShadow=true;sc.add(gnd);
+// small neighbours
+for(let i=0;i<22;i++){const h=4+Math.random()*16,w=2+Math.random()*3,a=Math.random()*6.28,r=18+Math.random()*30;
+const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,w),new THREE.MeshStandardMaterial({color:0x2a2c33,metalness:.5,roughness:.4}));m.position.set(Math.cos(a)*r,h/2,Math.sin(a)*r-6);m.castShadow=true;sc.add(m)}
+// crane
+const crane=new THREE.Group(),gm=new THREE.MeshStandardMaterial({color:0xc9a24b,metalness:.6,roughness:.4});
+const mast=new THREE.Mesh(new THREE.BoxGeometry(.5,34,.5),gm);mast.position.y=17;crane.add(mast);
+const arm=new THREE.Group();arm.position.y=34;const jib=new THREE.Mesh(new THREE.BoxGeometry(22,.4,.4),gm);jib.position.x=7;arm.add(jib);
+const cw=new THREE.Mesh(new THREE.BoxGeometry(2,1.4,1.2),gm);cw.position.x=-6;arm.add(cw);
+const ln=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,6,4),new THREE.MeshBasicMaterial({color:0xffffff}));ln.position.set(14,-3,0);arm.add(ln);
+crane.add(arm);crane.position.set(11,0,3);sc.add(crane);
+// floating elements
+const fl=[];for(let i=0;i<14;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(.8,.8,.8),new THREE.MeshStandardMaterial({color:0xc9a24b,metalness:1,roughness:.25,wireframe:i%2==0}));
+m.position.set((Math.random()-.5)*40,6+Math.random()*30,(Math.random()-.5)*20+6);m.userData.s=Math.random()*2+.5;fl.push(m);sc.add(m)}
+// clouds
+const cc=document.createElement('canvas');cc.width=cc.height=128;const cx=cc.getContext('2d'),gr=cx.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,225,180,.5)');gr.addColorStop(1,'rgba(255,225,180,0)');cx.fillStyle=gr;cx.fillRect(0,0,128,128);
+const ct=new THREE.CanvasTexture(cc),clouds=[];
+for(let i=0;i<16;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(26,12),new THREE.MeshBasicMaterial({map:ct,transparent:true,depthWrite:false,fog:false}));m.position.set((Math.random()-.5)*120,22+Math.random()*30,-25-Math.random()*40);clouds.push(m);sc.add(m)}
+let mx=0,my=0,sy=0;addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+addEventListener('scroll',()=>sy=scrollY/innerHeight,{passive:true});
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+const clk=new THREE.Clock();let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+function loop(){requestAnimationFrame(loop);if(!vis)return;const t=clk.getElapsedTime(),s=Math.min(sy,1.5);
+const ang=-mx*.9+s*1.1+.5,rad=44-s*10,narrow=innerWidth<800?1.3:1;
+cam.position.set(Math.sin(ang)*rad*narrow+6,12-my*8+s*10,Math.cos(ang)*rad*narrow);cam.lookAt(2,24+s*8,0);
+arm.rotation.y=Math.sin(t*.3)*.9;hero.rotation.y=s*.4;
+fl.forEach((m,i)=>{m.rotation.x=t*.3*m.userData.s;m.rotation.y=t*.4;m.position.y+=Math.sin(t+i)*.005});
+clouds.forEach((m,i)=>{m.position.x+=.01*(1+i%3);if(m.position.x>70)m.position.x=-70;m.lookAt(cam.position)});
+gl.position.x=8+Math.sin(t*.5)*6;R.render(sc,cam)}
+loop();
+
+// ===== About model =====
+const mc=document.getElementById('m'),R2=new THREE.WebGLRenderer({canvas:mc,antialias:true,alpha:true});R2.setPixelRatio(Math.min(devicePixelRatio,2));
+const s2=new THREE.Scene(),c2=new THREE.PerspectiveCamera(40,1,.1,100);c2.position.set(14,10,14);c2.lookAt(0,4,0);
+const mod=new THREE.Group();s2.add(mod);
+const em=new THREE.LineBasicMaterial({color:0xf1d58a}),fm=new THREE.MeshBasicMaterial({color:0x1d1e22,transparent:true,opacity:.85});
+[[6,3,6,0,0],[4.5,4,4.5,0,3],[3,5,3,0,7],[1.5,3,1.5,0,12]].forEach(([w,h,d,x,y])=>{const g=new THREE.BoxGeometry(w,h,d),m=new THREE.Mesh(g,fm);m.position.y=y+h/2-1;mod.add(m);const l=new THREE.LineSegments(new THREE.EdgesGeometry(g),em);l.position.copy(m.position);mod.add(l)});
+const base=new THREE.GridHelper(14,14,0xc9a24b,0x444444);base.position.y=-1;mod.add(base);
+function size2(){const w=mc.clientWidth;R2.setSize(w,mc.clientHeight,false);c2.aspect=w/mc.clientHeight;c2.updateProjectionMatrix()}
+addEventListener('resize',size2);size2();
+(function l2(){requestAnimationFrame(l2);mod.rotation.y+=.006;R2.render(s2,c2)})();
+</script>
+</body>
+</html>
