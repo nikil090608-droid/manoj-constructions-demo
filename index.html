@@ -51,57 +51,83 @@ document.querySelectorAll('.reveal').forEach(e=>revealObserver.observe(e));
 const canvas=document.getElementById('build-scene');
 if(!window.THREE){canvas.style.display='none';return}
 const renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile,alpha:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.35:1.8));renderer.shadowMap.enabled=!mobile;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x090a0c,.018);
-const camera=new THREE.PerspectiveCamera(36,1,.1,180);camera.position.set(19,15,29);
-scene.add(new THREE.HemisphereLight(0xb9c5dc,0x17130b,1.15));
-const key=new THREE.DirectionalLight(0xffd99a,2.25);key.position.set(-14,28,20);key.castShadow=!mobile;key.shadow.mapSize.set(1024,1024);scene.add(key);
-const rim=new THREE.PointLight(0xd4a74f,85,65);rim.position.set(12,15,-12);scene.add(rim);
-const fill=new THREE.PointLight(0x7185a8,35,55);fill.position.set(-18,8,8);scene.add(fill);
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(180,180),new THREE.MeshStandardMaterial({color:0x111216,metalness:.3,roughness:.75}));floor.rotation.x=-Math.PI/2;floor.position.y=-.22;floor.receiveShadow=true;scene.add(floor);
-const grid=new THREE.GridHelper(100,50,0x55452b,0x29251d);grid.position.y=-.2;scene.add(grid);
-const goldMat=new THREE.MeshStandardMaterial({color:0xb58b43,metalness:.78,roughness:.28});
-const edgeMat=new THREE.MeshStandardMaterial({color:0x343a43,metalness:.55,roughness:.34});
-const glassMat=new THREE.MeshStandardMaterial({color:0x293747,metalness:.7,roughness:.22,emissive:0x101a25,emissiveIntensity:.5});
-const warmGlass=new THREE.MeshStandardMaterial({color:0x82653a,metalness:.65,roughness:.25,emissive:0x3b2911,emissiveIntensity:.5});
+renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.25:1.6));renderer.shadowMap.enabled=!mobile;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+if(renderer.outputEncoding!==undefined)renderer.outputEncoding=THREE.sRGBEncoding;
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x090a0c,.012);
+const camera=new THREE.PerspectiveCamera(36,1,.1,220);camera.position.set(20,14,31);
+scene.add(new THREE.HemisphereLight(0xc4cbd5,0x25201a,.9));
+const key=new THREE.DirectionalLight(0xffe0b0,1.35);key.position.set(-18,28,22);key.castShadow=!mobile;key.shadow.mapSize.set(1024,1024);scene.add(key);
+const rim=new THREE.PointLight(0xd4a74f,38,75);rim.position.set(12,15,-12);scene.add(rim);
+const fill=new THREE.PointLight(0x8195b2,18,65);fill.position.set(-18,10,8);scene.add(fill);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(220,220),new THREE.MeshStandardMaterial({color:0x17191d,metalness:.12,roughness:.9}));floor.rotation.x=-Math.PI/2;floor.position.y=-.22;floor.receiveShadow=true;scene.add(floor);
+const grid=new THREE.GridHelper(130,65,0x514733,0x34302a);grid.position.y=-.205;grid.material.transparent=true;grid.material.opacity=.28;scene.add(grid);
+const goldMat=new THREE.MeshStandardMaterial({color:0x98733b,metalness:.62,roughness:.4});
+const edgeMat=new THREE.MeshStandardMaterial({color:0x343a43,metalness:.28,roughness:.72});
+const glassMat=new THREE.MeshStandardMaterial({color:0x24394b,metalness:.42,roughness:.28,emissive:0x0a1520,emissiveIntensity:.22});
+const warmGlass=new THREE.MeshStandardMaterial({color:0x70552f,metalness:.38,roughness:.34,emissive:0x24190d,emissiveIntensity:.18});
+const concreteMat=new THREE.MeshStandardMaterial({color:0x777b80,metalness:.12,roughness:.86});
+const darkGlass=new THREE.MeshStandardMaterial({color:0x172432,metalness:.45,roughness:.25,emissive:0x101b28,emissiveIntensity:.2});
 const blocks=[];
 function addBlock(w,h,d,x,y,z,mat,delay){const geo=new THREE.BoxGeometry(w,h,d);const mesh=new THREE.Mesh(geo,mat);mesh.castShadow=!mobile;mesh.receiveShadow=true;mesh.position.set(x,y+42+Math.random()*22,z+(Math.random()-.5)*30);mesh.rotation.set((Math.random()-.5)*1.8,(Math.random()-.5)*2,(Math.random()-.5)*1.8);mesh.scale.setScalar(.82);scene.add(mesh);blocks.push({mesh,target:new THREE.Vector3(x,y,z),rot:new THREE.Euler(0,0,0),delay,duration:1.25+Math.random()*.45});}
+function staticBox(w,h,d,x,y,z,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=!mobile;m.receiveShadow=true;scene.add(m);return m}
 const W=11.5,D=8.5,FLOORS=9,FH=1.35;
 for(let f=0;f<FLOORS;f++){
  const y=f*FH+FH/2;
- // floor slab, with structural corner columns and modular facade panels
- addBlock(W,.16,D,0,f*FH,0,goldMat,f*90);
+ addBlock(W,.22,D,0,f*FH,0,concreteMat,f*90);
  for(let side=0;side<4;side++){
-  const horizontal=side<2, sign=(side%2===0?1:-1), count=horizontal?6:4;
+  const front=side<2,sign=side%2===0?1:-1,count=front?6:4;
   for(let j=0;j<count;j++){
-   const width=horizontal?W/count-.045:.16,height=FH-.12,depth=horizontal?.16:D/count-.045;
-   const x=horizontal?(j-(count-1)/2)*(W/count):sign*(W/2-.08);
-   const z=horizontal?sign*(D/2-.08):(j-(count-1)/2)*(D/count);
-   const material=(f+j+side)%4===0?warmGlass:glassMat;
-   addBlock(width,height,depth,x,y,z,material,220+f*95+j*30+side*50);
+   const ww=front?W/count-.13:.13,dd=front?.13:D/count-.13;
+   const x=front?(j-(count-1)/2)*(W/count):sign*(W/2-.065);
+   const z=front?sign*(D/2-.065):(j-(count-1)/2)*(D/count);
+   const mat=(f+j+side)%5===0?warmGlass:glassMat;
+   addBlock(ww,FH-.2,dd,x,y,z,mat,220+f*95+j*30+side*50);
+   if(j<count-1){const mx=front?(j-(count-1)/2+.5)*(W/count):x;const mz=front?z:(j-(count-1)/2+.5)*(D/count);addBlock(.055,FH-.12,.055,mx,y,mz,goldMat,260+f*90+j*25+side*40)}
   }
  }
- for(let c of [-1,1])for(let z of [-1,1])addBlock(.22,FH,.22,c*(W/2-.12),y,z*(D/2-.12),goldMat,300+f*90);
+ for(const cx of [-1,1])for(const cz of [-1,1])addBlock(.3,FH,.3,cx*(W/2-.16),y,cz*(D/2-.16),concreteMat,300+f*90);
 }
-for(let i=0;i<4;i++){const x=(i-1.5)*2.2;addBlock(.18,3.6,.18,x,FLOORS*FH+1.8,-.4,goldMat,1250+i*90)}
-// stepped foundation and roof crown
-addBlock(W+1,.28,D+1,0,-.03,0,edgeMat,0);
-addBlock(W*.64,.22,D*.64,0,FLOORS*FH+.13,0,goldMat,1750);
-addBlock(W*.42,.18,D*.42,0,FLOORS*FH+.34,0,edgeMat,1850);
-// adjacent abstract city masses for scale
-for(let i=0;i<12;i++){const h=3+Math.random()*10,w=2+Math.random()*3,d=2+Math.random()*3,x=(Math.random()-.5)*38+(xsign(i)*0),z=-12-Math.random()*16;const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),edgeMat);m.position.set(x,h/2,z);scene.add(m)}
-function xsign(i){return i%2?1:-1}
+for(let i=0;i<4;i++){const x=(i-1.5)*2.2;addBlock(.2,3.6,.2,x,FLOORS*FH+1.8,-.4,goldMat,1250+i*90)}
+addBlock(W+1,.38,D+1,0,-.03,0,edgeMat,0);
+addBlock(W*.72,.25,D*.72,0,FLOORS*FH+.16,0,concreteMat,1750);
+addBlock(W*.44,.2,D*.44,0,FLOORS*FH+.38,0,goldMat,1850);
+const cityMaterials=[new THREE.MeshStandardMaterial({color:0x4b5057,roughness:.88}),new THREE.MeshStandardMaterial({color:0x5b554c,roughness:.9}),new THREE.MeshStandardMaterial({color:0x353d48,roughness:.82})];
+const windowMats=[darkGlass,new THREE.MeshStandardMaterial({color:0x4a3b27,emissive:0x4a2e12,emissiveIntensity:.24,roughness:.35})];
+function makeCityBuilding(x,z,w,d,floors,variant){
+ const fh=1.65+variant*.12,h=floors*fh,body=cityMaterials[variant%cityMaterials.length];
+ staticBox(w,h,d,x,h/2-.1,z,body);
+ const cols=Math.max(3,Math.floor(w/1.25));
+ for(let f=0;f<floors;f++){
+  const y=f*fh+fh*.53;
+  for(let c=0;c<cols;c++){const wx=x-w/2+(c+.5)*w/cols;staticBox(w/cols*.68,fh*.55,.045,wx,y,z+d/2+.026,windowMats[(c+f+variant)%windowMats.length])}
+  staticBox(w+.06,.11,d+.06,x,f*fh+.08,z,concreteMat);
+ }
+ const sideCols=Math.max(2,Math.floor(d/1.3));
+ for(let f=0;f<floors;f++)for(let c=0;c<sideCols;c++){const wz=z-d/2+(c+.5)*d/sideCols;staticBox(.045,fh*.55,d/sideCols*.68,x+w/2+.025,f*fh+fh*.53,wz,windowMats[(c+f+1)%windowMats.length])}
+ staticBox(w+.25,.22,d+.25,x,h+.02,z,concreteMat);
+ staticBox(w*.72,.45,d*.72,x,h+.32,z,edgeMat);
+ if(variant===1)staticBox(w*.25,.7,d*.28,x-w*.22,h+.5,z,concreteMat);
+}
+makeCityBuilding(-13,-13,7,6,8,0);makeCityBuilding(13,-16,8,7,10,1);
+makeCityBuilding(-23,-24,9,8,12,2);makeCityBuilding(23,-27,10,8,9,0);
+makeCityBuilding(-5,-31,7,7,7,1);makeCityBuilding(8,-35,8,7,11,2);
+makeCityBuilding(20,3,6,7,6,1);makeCityBuilding(-19,4,7,6,7,2);
+staticBox(44,.28,1.1,0,.05,8.5,concreteMat);
+for(let i=0;i<7;i++){const x=-18+i*6;staticBox(.16,.75,.16,x,.38,10,goldMat);staticBox(2.5,.12,.5,x,.12,10.3,edgeMat)}
+const trunkMat=new THREE.MeshStandardMaterial({color:0x4a3524,roughness:1});
+const leafMat=new THREE.MeshStandardMaterial({color:0x26382d,roughness:1});
+for(const [x,z] of [[-17,9],[17,10],[-25,-8],[25,-8]]){staticBox(.28,1.8,.28,x,.9,z,trunkMat);const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.35,1),leafMat);crown.position.set(x,2.35,z);crown.scale.set(1,1.2,1);scene.add(crown)}
 let pointerX=0,pointerY=0,targetX=0,targetY=0,scroll=0;
 window.addEventListener('pointermove',e=>{targetX=(e.clientX/innerWidth-.5);targetY=(e.clientY/innerHeight-.5)},{passive:true});
 window.addEventListener('scroll',()=>{scroll=Math.min(1,window.scrollY/innerHeight)},{passive:true});
-const clock=new THREE.Clock();let frame=0,visible=true;
+const clock=new THREE.Clock();let visible=true;
 const visObserver=new IntersectionObserver(e=>visible=e[0].isIntersecting);visObserver.observe(document.querySelector('.hero'));
 function resize(){const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 window.addEventListener('resize',resize,{passive:true});resize();
 function tick(){requestAnimationFrame(tick);if(!visible)return;const t=clock.getElapsedTime();pointerX+=(targetX-pointerX)*.035;pointerY+=(targetY-pointerY)*.035;
  if(!reduce){blocks.forEach(b=>{const p=Math.max(0,Math.min(1,(t*1000-b.delay)/(b.duration*1000)));const ease=1-Math.pow(1-p,3);b.mesh.position.lerpVectors(new THREE.Vector3(b.target.x,b.target.y+42,b.target.z+15),b.target,ease);b.mesh.rotation.set(b.rot.x*(1-ease),b.rot.y*(1-ease),b.rot.z*(1-ease));b.mesh.scale.setScalar(.82+.18*ease)})}
- const a=pointerX*.28+scroll*.12;camera.position.x=19+pointerX*(mobile?2.5:7);camera.position.y=15-pointerY*3+scroll*3;camera.position.z=29-scroll*4;camera.lookAt(0,5.8,0);scene.rotation.y=Math.sin(t*.12)*.035+a*.06;rim.position.x=12+Math.sin(t*.35)*4;
- renderer.render(scene,camera);frame++}
+ camera.position.x=20+pointerX*(mobile?2:5);camera.position.y=14-pointerY*2+scroll*2;camera.position.z=31-scroll*3;camera.lookAt(0,5.8,-2);scene.rotation.y=Math.sin(t*.12)*.018+pointerX*.025;rim.position.x=12+Math.sin(t*.35)*3;
+ renderer.render(scene,camera)}
 tick();
 })();
 </script>
